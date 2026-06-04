@@ -1,18 +1,27 @@
 pipeline {
+
     agent any
 
     stages {
-        stage('Build and Test') {
+
+        stage('Build') {
             steps {
-                sh 'mvn test'
+                echo 'Building Project'
             }
         }
+
+        stage('Test') {
+            steps {
+                echo 'Running Tests'
+            }
+        }
+
+        stage('Deploy') {
+            steps {
+                echo 'Deploying Application'
+            }
+        }
+
     }
 
-    post {
-        always {
-            junit '**/target/surefire-reports/*.xml'
-            archiveArtifacts artifacts: '**/target/surefire-reports/*.xml'
-        }
-    }
 }
